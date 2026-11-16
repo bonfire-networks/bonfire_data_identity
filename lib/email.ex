@@ -15,7 +15,8 @@ defmodule Bonfire.Data.Identity.Email do
       redact: Bonfire.Data.Identity.User.maybe_redact(Application.compile_env(:bonfire, :env))
     )
 
-    field(:confirm_token, :string)
+    # stored hashed (see `Bonfire.Data.Identity.Email.ConfirmToken`)
+    field(:confirm_token, Bonfire.Data.Identity.Email.ConfirmToken)
     field(:confirm_until, :utc_datetime_usec)
     field(:confirmed_at, :utc_datetime_usec)
   end
